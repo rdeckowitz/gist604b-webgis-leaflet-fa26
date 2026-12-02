@@ -67,12 +67,6 @@ fetch('data/CTA_RailStation.geojson')
         });
       },
 
-      // Add popups
-      onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Restaurant';
-        layer.bindPopup(`<strong>${name}</strong>`);
-      }
-
     }).addTo(pointLayer);
 
   })
