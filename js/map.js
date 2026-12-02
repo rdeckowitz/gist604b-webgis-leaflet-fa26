@@ -4,7 +4,7 @@
 // ============================================
 // Step 1: Initialize the map
 // ============================================
-
+console.log("map.js is loading!");
 // Create a Leaflet map in the "map" div
 // setView([lat, lon], zoom)
 const map = L.map('map').setView([41.8818, -87.6232], 12);
@@ -52,7 +52,7 @@ L.control.layers(null, {
 // Step 5: Load point data (Restaurants)
 // ============================================
 
-fetch('data/CTA_RailStations.geojson')
+fetch('data/CTA_RailStation.geojson')
   .then(res => res.json())
   .then(data => {L.geoJSON(data, {
 
@@ -83,7 +83,7 @@ fetch('data/CTA_RailStations.geojson')
 // Step 6: Load line data (Cycleways)
 // ============================================
 
-fetch('data/CTA_Rail_Lines.geojson')
+fetch('data/CTA_RailLines.geojson')
   .then(res => res.json())
   .then(data => {L.geoJSON(data, {
 
@@ -115,9 +115,15 @@ fetch('data/ChicagoNeighborhoods.geojson')
           return {
             color: '#7570b3',
             weight: 3,
-            fill: false
+            fill: true
           };
-        }
+        },
+
+         // Add popups
+            onEachFeature: function(feature, layer) {
+                const name = feature.properties.pri_neigh || 'Unknown Neighborhood';
+                layer.bindPopup(`<strong>${name}</strong>`);
+}
       })
       .addTo(polygonLayer)
       .getBounds()
